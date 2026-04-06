@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Veille LangChain</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Veille: LangChain</h1>
+
+    <div class="section">
+        <h2>Qu'est-ce que LangChain ?</h2>
+        <p>À la base, LangChain est un framework open source qui vous aide à créer des applications utilisant des LLM. Ce n'est pas un modèle d'IA en soi. Pensez-y plutôt comme à une boîte à outils qui aide les développeurs à connecter un LLM (comme GPT-4) à d'autres sources de données et logiciels. Il est disponible en Python et en JavaScript et offre de nombreux composants pré-construits qui facilitent un peu les tâches courantes.</p>
+    </div>
+
+    <div class="section">
+        <h2>Comment fonctionne LangChain : les composants essentiels</h2>
+        <p>La véritable magie de LangChain réside dans sa structure modulaire. Il offre aux développeurs une boîte de pièces de type Lego qu'ils peuvent assembler pour construire toutes sortes d'applications d'IA. Examinons les plus importantes.</p>
+
+        <div class="highlight">
+            <p><strong>Modèles, prompts et analyseurs LangChain</strong></p>
+        </div>
+
+        <p>Tout d'abord, il y a l'essentiel : un modèle d'IA, un moyen de communiquer avec lui et un moyen de comprendre sa réponse.</p>
+
+        <p><strong>Modèles :</strong> LangChain vous offre une manière standard de vous connecter à presque n'importe quel LLM existant, qu'il provienne d'OpenAI, d'Anthropic ou d'un modèle open source que vous exécutez vous-même. C'est un grand avantage, car cela signifie que vous pouvez changer le cerveau de votre opération sans tout réécrire.</p>
+
+        <p><strong>Prompts :</strong> Un « PromptTemplate » est essentiellement une recette réutilisable pour les instructions que vous donnez au LLM. Obtenir ces instructions parfaitement, une compétence connue sous le nom d'ingénierie des prompts, est une part énorme de la création d'une bonne application d'IA. C'est aussi l'une des parties les plus fastidieuses du processus, nécessitant souvent des ajustements constants.</p>
+
+        <p><strong>Analyseurs (Parsers) :</strong> Les LLM se contentent généralement de cracher du texte brut, ce qui peut être difficile à traiter pour un programme. Les analyseurs de sortie vous aident à forcer le modèle à vous donner une réponse dans un format structuré, comme JSON, afin que vous puissiez utiliser sa sortie de manière fiable à l'étape suivante de votre chaîne.</p>
+
+        <p>Alors que les développeurs utilisent LangChain pour coder ces modèles et ces analyseurs à la hand, cela demande beaucoup de savoir-faire spécialisé. Pour les équipes qui ont juste besoin de résultats, une plateforme comme eesel AI dispose d'un éditeur de prompts simple où vous pouvez définir la personnalité et les règles d'une IA via une interface conviviale, sans aucune ligne de code.</p>
+    </div>
+
+    <div class="section">
+        <h2>Index et récupérateurs LangChain pour vos propres connaissances</h2>
+
+        <p>Les LLM ont un gros angle mort : ils ne connaissent que les données sur lesquelles ils ont été entraînés. Ils n'ont aucune idée des documents internes de votre entreprise ou de vos derniers articles d'aide. Pour les rendre vraiment utiles, vous devez leur donner accès à vos connaissances spécifiques. Tout ce processus est appelé génération augmentée par récupération, ou RAG en abrégé.</p>
+
+        <p>LangChain donne aux développeurs les outils pour construire un système RAG à partir de zéro :</p>
+
+        <p><strong>Chargeurs de documents :</strong> Ce sont des connecteurs qui extraient des données de toutes sortes de sources, comme des PDF, des sites web, des pages Notion ou des bases de données.</p>
+
+        <p><strong>Diviseurs de texte :</strong> Les LLM ne peuvent pas lire un document de 100 pages d'un seul coup. Les diviseurs de texte sont utilisés pour décomposer les gros fichiers en plus petits morceaux faciles à digérer.</p>
+
+        <p><strong>Bases de données vectorielles & Embeddings :</strong> C'est là que la magie du RAG opère. Vos morceaux de texte sont transformés en représentations numériques appelées « embeddings » et stockés dans une base de données spéciale appelée base de données vectorielle. Cela permet au système d'effectuer une recherche ultra-rapide pour trouver les informations les plus pertinentes pour une question donnée.</p>
+
+        <p>Construire un pipeline RAG solide avec LangChain est un véritable projet d'ingénierie des données. En revanche, eesel AI vous aide à rassembler toutes vos connaissances instantanément. Vous pouvez connecter des sources comme Confluence, Google Docs, et vos anciens tickets de service d'assistance en quelques clics. La plateforme gère pour vous toutes les parties délicates du découpage, de l'intégration et de la récupération.</p>
+    </div>
+
+    <div class="section">
+        <h2>Chaînes et agents LangChain</h2>
+
+        <p>C'est ici que toutes les pièces s'assemblent pour accomplir quelque chose d'utile.</p>
+
+        <p><strong>Chaînes :</strong> Comme leur nom l'indique, les chaînes sont la façon dont vous liez différents composants en un seul flux de travail. La version la plus simple est une « LLMChain », qui connecte simplement un modèle à un modèle de prompt. Mais vous pouvez construire des chaînes beaucoup plus complexes qui enchaînent plusieurs étapes pour accomplir une tâche.</p>
+
+        <p><strong>Agents :</strong> Les agents représentent une avancée majeure par rapport aux chaînes. Au lieu de simplement suivre un ensemble d'étapes fixes, un agent utilise le LLM comme un « cerveau » pour décider de la prochaine action à entreprendre. Vous donnez à l'agent une boîte à outils, comme une recherche web, une calculatrice ou l'accès à une API, et il détermine quels outils utiliser, et dans quel ordre, pour résoudre un problème. C'est la différence entre suivre une recette et être un vrai chef.</p>
+    </div>
+
+    <div class="section">
+        <h2>LangChain pour la synthèse et l'extraction de données</h2>
+
+        <p>Une autre utilisation courante consiste à demander à un LLM de donner un sens à d'énormes blocs de texte. Cela pourrait signifier résumer de longs documents, créer des comptes rendus de réunions, ou extraire des détails clés des conversations du support client.</p>
+
+        <p><strong>Le défi :</strong> Pour obtenir des résumés de bonne qualité qui capturent les bons détails de manière constante, vous devez formuler vos instructions parfaitement. Cela signifie souvent beaucoup d'essais et d'erreurs avec vos prompts, et parfois même l'ajustement de votre propre modèle, ce qui ajoute une autre couche de coût et de complexité.</p>
+
+        <p><strong>La solution de plateforme :</strong> eesel AI apprend automatiquement de vos anciens tickets de support pour comprendre la voix de votre marque et les problèmes courants. Son Copilote IA utilise ensuite ce contexte pour aider vos agents à rédiger des réponses de haute qualité et pertinentes. Il peut même générer des brouillons d'articles d'aide à partir de tickets résolus, transformant des conversations désordonnées en connaissances propres et réutilisables sans travail supplémentaire.</p>
+    </div>
+
+    <div class="section">
+        <h2>Tarification de LangChain et prise en main</h2>
+
+        <p>Avant de vous lancer, il est bon de comprendre le coût réel et l'effort qu'implique un projet LangChain pour une entreprise.</p>
+
+        <p><strong>Le coût d'utilisation de LangChain</strong></p>
+
+        <p>Le framework LangChain lui-même est open source et gratuit, mais ce « gratuit » vient avec quelques astérisques. Le coût total d'une application LangChain provient en réalité de plusieurs sources différentes :</p>
+
+        <p><strong>Coûts de l'API LLM :</strong> Vous devez payer le fournisseur du modèle (comme OpenAI) pour chaque requête que votre application effectue. Ces coûts peuvent être imprévisibles et s'accumuler rapidement à mesure que de plus en plus de personnes utilisent votre application.</p>
+
+        <p><strong>LangSmith :</strong> Pour déboguer, surveiller et déployer correctement un agent de qualité professionnelle, vous aurez probablement besoin de LangSmith, la plateforme de surveillance payante de LangChain.</p>
+
+        <p>Voici un aperçu rapide des coûts de LangSmith :</p>
+
+        <p>Fonctionnalité Développeur Plus Entreprise<br>
+        Tarif Gratuit (1 poste) 39 $ par poste/mois Personnalisé<br>
+        Traces incluses 5k traces de base/mois 10k traces de base/mois Personnalisé<br>
+        Déploiement N/A 1 déploiement Dev gratuit Personnalisé<br>
+        Source : Tarification de LangChain</p>
+
+        <p>Ce type de tarification variable, basée sur l'utilisation, rend la budgétisation très difficile. En revanche, eesel AI offre une tarification claire et prévisible basée sur un nombre défini d'interactions IA par mois. Vous bénéficiez de toutes les fonctionnalités, agents, copilotes, rapports, inclus dans un seul plan simple, de sorte que vous n'avez pas à vous soucier d'une facture surprise de votre fournisseur de LLM.</p>
+    </div>
+
+    <div class="section">
+        <h2>Prise en main et courbe d'apprentissage de LangChain</h2>
+
+        <p>Soyons réalistes sur à qui s'adresse LangChain. Comme vous le verrez dans les cours Udemy populaires sur le sujet, LangChain est conçu pour les développeurs de logiciels et les ingénieurs en IA qui sont déjà à l'aise avec Python ou JavaScript.</p>
+
+        <p>Construire une application prête pour la production n'est pas un projet de week-end. Cela signifie mettre en place des environnements de développement, gérer les clés d'API en toute sécurité, écrire beaucoup de code, déboguer des interactions délicates et trouver comment déployer et mettre à l'échelle l'ensemble du système. C'est un projet logiciel à part entière.</p>
+
+        <p>Pour les entreprises qui ont besoin d'une solution d'IA puissante maintenant, la courbe d'apprentissage abrupte et le long temps de développement de LangChain peuvent être un obstacle majeur. eesel AI est conçu pour être entièrement en libre-service. Vous pouvez connecter votre service d'assistance, entraîner l'IA sur vos connaissances et être opérationnel en quelques minutes, pas en quelques mois, souvent sans même avoir besoin d'un développeur.</p>
+    </div>
+
+    <div class="section">
+        <h2>Conclusion sur LangChain : construire ou acheter</h2>
+
+        <p>LangChain est indéniablement un framework puissant et flexible pour les développeurs qui ont besoin de construire des applications d'IA hautement personnalisées à partir de zéro. Si votre équipe possède les compétences techniques et les ressources nécessaires, il vous donne un contrôle total.</p>
+
+        <p>Mais tout ce contrôle a un prix. Il vous place dans une situation classique de « construire ou acheter ». Voulez-vous investir un temps d'ingénierie, de l'argent et une maintenance continue importants dans la construction d'une solution personnalisée avec LangChain ? Ou préférez-vous utiliser une plateforme prête à l'emploi qui peut commencer à générer de la valeur dès le premier jour ?</p>
+
+        <p>Pour la plupart des équipes de service client, d'informatique et de support interne, l'objectif n'est pas de construire une IA, mais de résoudre les problèmes plus rapidement. eesel AI fournit une plateforme spécialement conçue pour cela. Vous bénéficiez de tous les avantages clés des agents d'IA, comme la résolution automatisée des tickets, des suggestions de réponses intelligentes et des réponses instantanées aux questions internes, sans le coût, la complexité et le risque d'un projet de développement partant de zéro. C'est toute la puissance d'un agent sur mesure avec la simplicité d'un outil en libre-service.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
